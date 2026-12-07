@@ -1,6 +1,13 @@
 {
   "runs": [
     {
+      "run_id": "20261207T014040Z-91077b2f",
+      "created_at": "2026-12-07T01:40:40.371950+00:00",
+      "capture_probability": 0.48125,
+      "robust_score": 0.48125,
+      "objective": "robust_capture"
+    },
+    {
       "run_id": "20261206T182642Z-f2e7cf9a",
       "created_at": "2026-12-06T18:26:42.517178+00:00",
       "capture_probability": 0.48125,
@@ -829,13 +836,6 @@
     {
       "run_id": "20261029T012838Z-95b4d52a",
       "created_at": "2026-10-29T01:28:38.102806+00:00",
-      "capture_probability": 0.48125,
-      "robust_score": 0.48125,
-      "objective": "robust_capture"
-    },
-    {
-      "run_id": "20261028T204357Z-b1062a5c",
-      "created_at": "2026-10-28T20:43:57.438328+00:00",
       "capture_probability": 0.48125,
       "robust_score": 0.48125,
       "objective": "robust_capture"
