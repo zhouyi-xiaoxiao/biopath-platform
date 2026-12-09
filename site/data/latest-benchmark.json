@@ -1,6 +1,6 @@
 {
-  "run_id": "20261209T002906Z-d4e344b1",
-  "created_at": "2026-12-09T00:29:06.061935+00:00",
+  "run_id": "20261209T140113Z-e547eefe",
+  "created_at": "2026-12-09T14:01:13.585470+00:00",
   "objective": "robust_capture",
   "k": 6,
   "map_name": "Cambridgeshire Demo Farm (Publicly Inspired Synthetic)",
@@ -131,14 +131,14 @@
     "weighted_coverage_within_radius": null
   },
   "artifacts": {
-    "run_dir": "runs/20261209T002906Z-d4e344b1",
-    "heatmap": "runs/20261209T002906Z-d4e344b1/heatmap.png",
-    "summary": "runs/20261209T002906Z-d4e344b1/summary.md",
-    "metrics": "runs/20261209T002906Z-d4e344b1/metrics.json"
+    "run_dir": "runs/20261209T140113Z-e547eefe",
+    "heatmap": "runs/20261209T140113Z-e547eefe/heatmap.png",
+    "summary": "runs/20261209T140113Z-e547eefe/summary.md",
+    "metrics": "runs/20261209T140113Z-e547eefe/metrics.json"
   },
   "run": {
-    "run_id": "20261209T002906Z-d4e344b1",
-    "created_at": "2026-12-09T00:29:06.061935+00:00",
+    "run_id": "20261209T140113Z-e547eefe",
+    "created_at": "2026-12-09T14:01:13.585470+00:00",
     "solver_version": "v0.2-auto",
     "map": {
       "name": "Cambridgeshire Demo Farm (Publicly Inspired Synthetic)",
@@ -226,10 +226,10 @@
       }
     ],
     "artifacts": {
-      "run_dir": "runs/20261209T002906Z-d4e344b1",
-      "heatmap": "runs/20261209T002906Z-d4e344b1/heatmap.png",
-      "summary": "runs/20261209T002906Z-d4e344b1/summary.md",
-      "metrics": "runs/20261209T002906Z-d4e344b1/metrics.json"
+      "run_dir": "runs/20261209T140113Z-e547eefe",
+      "heatmap": "runs/20261209T140113Z-e547eefe/heatmap.png",
+      "summary": "runs/20261209T140113Z-e547eefe/summary.md",
+      "metrics": "runs/20261209T140113Z-e547eefe/metrics.json"
     }
   },
   "note": "Primary comparator is heuristic baseline (edge + spacing prior); random baseline is secondary reference."
