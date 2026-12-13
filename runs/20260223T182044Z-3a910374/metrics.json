@@ -82,9 +82,9 @@
     }
   ],
   "artifacts": {
-    "run_dir": "/Users/zhouyixiaoxiao/Library/CloudStorage/OneDrive-UniversityofBristol/Desktop/biopath/runs/20260223T182044Z-3a910374",
-    "heatmap": "/Users/zhouyixiaoxiao/Library/CloudStorage/OneDrive-UniversityofBristol/Desktop/biopath/runs/20260223T182044Z-3a910374/heatmap.png",
-    "summary": "/Users/zhouyixiaoxiao/Library/CloudStorage/OneDrive-UniversityofBristol/Desktop/biopath/runs/20260223T182044Z-3a910374/summary.md",
-    "metrics": "/Users/zhouyixiaoxiao/Library/CloudStorage/OneDrive-UniversityofBristol/Desktop/biopath/runs/20260223T182044Z-3a910374/metrics.json"
+    "run_dir": "runs/20260223T182044Z-3a910374",
+    "heatmap": "runs/20260223T182044Z-3a910374/heatmap.png",
+    "summary": "runs/20260223T182044Z-3a910374/summary.md",
+    "metrics": "runs/20260223T182044Z-3a910374/metrics.json"
   }
 }
