@@ -1,0 +1,8 @@
+# BioPath Platform
+
+> A research prototype that turns a synthetic site map and trap budget into trap coordinates with a rerunnable proof bundle.
+
+- Live application: https://zhouyi-xiaoxiao.github.io/biopath-platform/
+- Repository: https://github.com/zhouyi-xiaoxiao/biopath-platform
+- Reproduction: see README.md and docs/REPRODUCIBILITY.md
+- Research portfolio: https://zhouyixiaoxiao.com/research/

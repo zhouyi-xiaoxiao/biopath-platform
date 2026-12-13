@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite it."
+title: "BioPath Platform"
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: "https://github.com/zhouyi-xiaoxiao/biopath-platform"
+url: "https://github.com/zhouyi-xiaoxiao/biopath-platform"
+license: "MIT"
+keywords:
+  - trap-placement
+  - spatial-optimization
+  - random-walk
+  - monte-carlo
+  - proof-bundle
+  - synthetic-maps
+  - research-prototype
+  - reproducibility
+  - javascript
+  - python
+abstract: "Research prototype that turns synthetic site maps and trap budgets into trap coordinates with a rerunnable proof bundle."

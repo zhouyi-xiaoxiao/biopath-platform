@@ -1,0 +1,22 @@
+# BioPath Platform
+
+> Research prototype that turns synthetic site maps and trap budgets into trap coordinates with a rerunnable proof bundle.
+
+## Scope
+
+Research prototype that turns synthetic site maps and trap budgets into trap coordinates with a rerunnable proof bundle. The repository README and its linked records are the authoritative source for equations, assumptions, results, and limitations.
+
+## Navigation
+
+- README: https://github.com/zhouyi-xiaoxiao/biopath-platform#readme
+- Source tree: https://github.com/zhouyi-xiaoxiao/biopath-platform/tree/main
+- Research portfolio: https://zhouyixiaoxiao.com/research/
+- Author: https://zhouyixiaoxiao.com/
+
+## Reproduction
+
+Use the commands documented in README.md and the repository's reproduction or test scripts. Do not infer results from filenames alone. Key entry points include the README, `code/`, `scripts/`, `tests/`, `research/`, `formal/`, or `site/` directories when present.
+
+## Citation
+
+Use CITATION.cff for the repository citation and cite the associated article or dissertation named in README.md.
