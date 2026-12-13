@@ -1,6 +1,6 @@
 {
-  "run_id": "20261212T212338Z-b8851f94",
-  "created_at": "2026-12-12T21:23:38.275029+00:00",
+  "run_id": "20261213T092353Z-d710f9a9",
+  "created_at": "2026-12-13T09:23:53.159541+00:00",
   "solver_version": "v0.2-auto",
   "map": {
     "name": "Cambridgeshire Demo Farm (Publicly Inspired Synthetic)",
@@ -88,9 +88,9 @@
     }
   ],
   "artifacts": {
-    "run_dir": "runs/20261212T212338Z-b8851f94",
-    "heatmap": "runs/20261212T212338Z-b8851f94/heatmap.png",
-    "summary": "runs/20261212T212338Z-b8851f94/summary.md",
-    "metrics": "runs/20261212T212338Z-b8851f94/metrics.json"
+    "run_dir": "runs/20261213T092353Z-d710f9a9",
+    "heatmap": "runs/20261213T092353Z-d710f9a9/heatmap.png",
+    "summary": "runs/20261213T092353Z-d710f9a9/summary.md",
+    "metrics": "runs/20261213T092353Z-d710f9a9/metrics.json"
   }
 }
