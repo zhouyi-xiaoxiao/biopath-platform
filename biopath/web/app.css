@@ -1,11 +1,11 @@
 :root {
   --ink: #1f1d16;
   --paper: #f7f1e3;
-  --clay: #c97c5d;
+  --clay: #9a4a12;
   --field: #6b8f71;
   --sun: #f2b705;
   --shadow: rgba(17, 20, 24, 0.15);
-  --muted: rgba(31, 29, 22, 0.55);
+  --muted: #4a463f;
   --panel: rgba(247, 241, 227, 0.86);
 }
 
