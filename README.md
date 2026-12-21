@@ -113,22 +113,26 @@ npm run test:ui
 
 Automation and escalation scripts under `scripts/` speed up iteration, but they are not runtime dependencies of the solver/API/product proof flow.
 
-## Common questions
+## Frequently asked questions
 
-### What does this repository provide?
-It provides the research materials described above, including the documented source, records, and reproduction or verification entry points that are present in this repository.
+### What does BioPath solve?
+BioPath maps a synthetic site and trap budget to trap coordinates, then records a rerunnable proof bundle for one fixed `run_id`.
 
-### How do I reproduce the results?
-Start with the repository-specific commands in the README. Run the listed environment setup first, then the named reproduction, test, or report-generation command.
+### Which evidence is included in a proof bundle?
+The bundle records the optimized score, heuristic and random baseline summaries, uplift, robust worst-case score across stress scenarios, and Monte Carlo run count.
 
-### Which claims are supported?
-Only results recorded in the README, papers, data records, tests, and certificates in this repository are in scope.
+### How can I reproduce a run?
+Install the development package, run `scripts/run_benchmark.py` with the documented map, objective, seed, and baseline arguments, then use `scripts/publish_site.sh` and `scripts/sync_pitch_from_latest.py` as described in the README.
 
-## Related projects and author
+### What are the scope limits?
+Every map in this repository is synthetic and the displayed numbers are demo metrics rather than field results.
 
-- Research portfolio: https://zhouyixiaoxiao.com/research/
-- Author: https://zhouyixiaoxiao.com/
-- GitHub: https://github.com/zhouyi-xiaoxiao
+## Related repositories & author
+
+- [BioPath live application](https://zhouyi-xiaoxiao.github.io/biopath-platform/)
+- [Valley K-small](https://github.com/zhouyi-xiaoxiao/valley-k-small), a related reproducible random-walk research platform
+- [Master dissertation](https://github.com/zhouyi-xiaoxiao/master-dissertation), a companion mathematical research repository
+- [Zhouyi Xiaoxiao](https://zhouyixiaoxiao.com/)
 
 ### BibTeX
 
@@ -140,4 +144,3 @@ Only results recorded in the README, papers, data records, tests, and certificat
   url = {https://github.com/zhouyi-xiaoxiao/biopath-platform}
 }
 ```
-

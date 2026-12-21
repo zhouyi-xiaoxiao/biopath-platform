@@ -2,7 +2,20 @@
 
 > A research prototype that turns a synthetic site map and trap budget into trap coordinates with a rerunnable proof bundle.
 
+## Scope
+- Inputs are synthetic site maps and a fixed trap budget.
+- A run records optimized score, heuristic and random baselines, uplift, robust stress-scenario score, and Monte Carlo count.
+- Displayed values are demo metrics, not field results.
+
+## Live application and source
 - Live application: https://zhouyi-xiaoxiao.github.io/biopath-platform/
 - Repository: https://github.com/zhouyi-xiaoxiao/biopath-platform
-- Reproduction: see README.md and docs/REPRODUCIBILITY.md
+- README: https://github.com/zhouyi-xiaoxiao/biopath-platform#readme
 - Research portfolio: https://zhouyixiaoxiao.com/research/
+- Author: https://zhouyixiaoxiao.com/
+
+## Reproduction
+Follow README.md and docs/REPRODUCIBILITY.md. The benchmark entry point is `scripts/run_benchmark.py`; the documented browser parity test is `tests/test_browser_solver_parity.py`. Do not infer results from filenames alone.
+
+## Citation
+Use CITATION.cff for the repository citation.
