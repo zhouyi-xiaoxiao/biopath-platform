@@ -55,4 +55,5 @@ If these five fields come from the same `run_id`, the claim is complete and audi
 - `runs/<run_id>/metrics.json`: full solve output
 - `runs/<run_id>/benchmark.json`: baseline + uplift
 - `runs/<run_id>/summary.md`: human-readable report including proof block
+- `runs/history.csv`: one line per recorded run
 - `site/data/latest*.json|md|png`: published Pitch Safe evidence bundle

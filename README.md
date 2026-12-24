@@ -6,7 +6,7 @@ BioPath turns a site map into trap coordinates plus a rerunnable proof bundle.
 
 **Try it:** <https://zhouyi-xiaoxiao.github.io/biopath-platform/> places traps on a synthetic farm map in the browser, with the proof beside them.
 
-Status, November 2026: a research prototype, built in 2026 for the University of Bristol Early Career Enterprise Fellowship and presented at the university's Festival of Enterprise on 10 June 2026. Every map in this repository is synthetic; the numbers are demo metrics, not field results.
+Status, December 2026: a research prototype, built in 2026 for the University of Bristol Early Career Enterprise Fellowship and presented at the university's Festival of Enterprise on 10 June 2026. Every map in this repository is synthetic; the numbers are demo metrics, not field results.
 
 ## What the proof bundle contains
 
@@ -18,7 +18,7 @@ For one fixed run (`run_id`):
 - robust score (worst-case across stress scenarios)
 - Monte Carlo run count
 
-## 2-minute reproducible flow
+## Reproduce a run
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -37,6 +37,8 @@ bash scripts/publish_site.sh
 python3 scripts/sync_pitch_from_latest.py
 ```
 
+The solver is plain Python, so the benchmark step can take a minute or more. The same map, options and seed give the same result; only the run id, the timestamp and the paths differ.
+
 Then serve the site:
 
 ```bash
@@ -44,6 +46,19 @@ python -m http.server 8080 --directory site
 ```
 
 Open `http://127.0.0.1:8080`.
+
+## Recorded runs
+
+`runs/history.csv` has one line per recorded run: id, time, map, objective, trap count, the two headline scores and a fingerprint of the full result without its id, time and paths. Below the header line, the first 2,270 entries cover every run saved between 23 February and 23 December 2026. From the evening of 24 February on, 2,245 of them are the scheduled benchmark on the demo farm, and all 2,245 gave the same result.
+
+The benchmark workflow now runs when the solver, a map or the packaging changes, and once a week. It adds a line, and a directory under `runs/`, only when the result differs from the last recorded run of the same map, objective and trap count. If the solver, a map or the packaging changes on `main` while a run is in progress, that run is not recorded; the new commit gets its own.
+
+`runs/` keeps the full files for the first run of each code version, the first run of each distinct result, the runs the site cites, and the latest one. The other directories are still in the git history. To bring one back in a full clone:
+
+```bash
+id=20260321T123416Z-4a71278a   # any run_id from runs/history.csv
+git checkout "$(git log --diff-filter=A --format=%H -1 -- "runs/$id/metrics.json")" -- "runs/$id"
+```
 
 ## API
 
@@ -112,20 +127,6 @@ npm run test:ui
 ## Developer utilities (optional)
 
 Automation and escalation scripts under `scripts/` speed up iteration, but they are not runtime dependencies of the solver/API/product proof flow.
-
-## Frequently asked questions
-
-### What does BioPath solve?
-BioPath maps a synthetic site and trap budget to trap coordinates, then records a rerunnable proof bundle for one fixed `run_id`.
-
-### Which evidence is included in a proof bundle?
-The bundle records the optimized score, heuristic and random baseline summaries, uplift, robust worst-case score across stress scenarios, and Monte Carlo run count.
-
-### How can I reproduce a run?
-Install the development package, run `scripts/run_benchmark.py` with the documented map, objective, seed, and baseline arguments, then use `scripts/publish_site.sh` and `scripts/sync_pitch_from_latest.py` as described in the README.
-
-### What are the scope limits?
-Every map in this repository is synthetic and the displayed numbers are demo metrics rather than field results.
 
 ## Related repositories & author
 
