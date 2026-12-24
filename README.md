@@ -49,9 +49,9 @@ Open `http://127.0.0.1:8080`.
 
 ## Recorded runs
 
-`runs/history.csv` has one line per recorded run: id, time, map, objective, trap count, the two headline scores and a fingerprint of the full result without its id, time and paths. The first 2,270 lines cover every run saved between 23 February and 23 December 2026. From the evening of 24 February on, 2,245 of them are the scheduled benchmark on the demo farm, and all 2,245 gave the same result.
+`runs/history.csv` has one line per recorded run: id, time, map, objective, trap count, the two headline scores and a fingerprint of the full result without its id, time and paths. Below the header line, the first 2,270 entries cover every run saved between 23 February and 23 December 2026. From the evening of 24 February on, 2,245 of them are the scheduled benchmark on the demo farm, and all 2,245 gave the same result.
 
-The benchmark workflow now runs when the solver, a map or the packaging changes, and once a week. It adds a line, and a directory under `runs/`, only when the result differs from the last recorded run of the same map, objective and trap count.
+The benchmark workflow now runs when the solver, a map or the packaging changes, and once a week. It adds a line, and a directory under `runs/`, only when the result differs from the last recorded run of the same map, objective and trap count. If the solver, a map or the packaging changes on `main` while a run is in progress, that run is not recorded; the new commit gets its own.
 
 `runs/` keeps the full files for the first run of each code version, the first run of each distinct result, the runs the site cites, and the latest one. The other directories are still in the git history. To bring one back in a full clone:
 

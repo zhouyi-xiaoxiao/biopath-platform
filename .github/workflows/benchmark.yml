@@ -5,6 +5,11 @@ name: Benchmark Loop
 # only if it differs from the last recorded one. That commit touches runs/ and
 # site/data/, which are not in the path list below, so it cannot start this
 # workflow again.
+#
+# The path list names what the benchmark and its installation read, and is
+# repeated in the record job (tests/test_benchmark_workflow.py compares the
+# two). biopath_build_backend.py builds the package without reading setup.py or
+# setup.cfg, and the npm files only serve the browser tests.
 on:
   push:
     branches: [main]
@@ -14,7 +19,6 @@ on:
       - 'scripts/run_benchmark.py'
       - 'scripts/run_history.py'
       - 'pyproject.toml'
-      - 'setup.cfg'
       - 'biopath_build_backend.py'
       - '.github/workflows/benchmark.yml'
   schedule:
@@ -25,7 +29,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: benchmark
+  # Per branch, so that a manual run elsewhere cannot replace a waiting run on
+  # main.
+  group: benchmark-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -74,14 +80,34 @@ jobs:
           name: benchmark-run
           path: ${{ runner.temp }}/benchmark-run
       - name: Commit the new result
+        env:
+          BENCHMARKED: ${{ github.sha }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Same list as on.push.paths.
+          inputs=(
+            'biopath/**'
+            'maps/**'
+            'scripts/run_benchmark.py'
+            'scripts/run_history.py'
+            'pyproject.toml'
+            'biopath_build_backend.py'
+            '.github/workflows/benchmark.yml'
+          )
+          git fetch --depth 1 origin "$BENCHMARKED"
           # main may move at any point, so start from its tip and compare again
           # on every attempt.
           for attempt in 1 2 3 4 5; do
             git fetch --depth 1 origin main
             git reset --hard FETCH_HEAD
+            # A result belongs to the code that produced it. If that code has
+            # changed on main, drop the result: the push that changed it has
+            # its own run waiting.
+            if ! git diff --quiet "$BENCHMARKED" HEAD -- "${inputs[@]}"; then
+              echo "::notice::main no longer has the code benchmarked at $BENCHMARKED, result not recorded"
+              exit 0
+            fi
             cp -R "$RUNNER_TEMP/benchmark-run/." runs/
             result="$(python3 scripts/run_history.py record)"
             if ! grep -qx 'changed=true' <<<"$result"; then
@@ -91,7 +117,7 @@ jobs:
             run_id="$(sed -n 's/^run_id=//p' <<<"$result")"
             bash scripts/publish_site.sh
             git add runs/history.csv runs/latest.json "runs/$run_id" site/data
-            git commit -m "chore: record changed benchmark result $run_id"
+            git commit -m "chore: record changed benchmark result $run_id" -m "Benchmarked at $BENCHMARKED"
             if git push origin HEAD:main; then
               exit 0
             fi
