@@ -62,6 +62,10 @@ print('MATCH:', latest.get('run_id') == bench.get('run_id'))
 PY
 ```
 
+## Checking for a Changed Result
+
+`python3 scripts/run_history.py check` compares `runs/latest.json` with the last line in `runs/history.csv` for the same map, objective and trap count, and prints `changed=true` or `changed=false`. `record` does the same and appends a line if the result changed. The run id, timestamp and paths are ignored; the heatmap is not compared, because its bytes depend on the matplotlib version.
+
 ## Notes
 
 - If a latest run has no `benchmark.json`, `publish_site.sh` removes stale `latest-benchmark.json` to avoid mixed-run proof.

@@ -15,7 +15,7 @@ Research prototype that turns synthetic site maps and trap budgets into trap coo
 
 ## Reproduction
 
-Use the commands documented in README.md and the repository's reproduction or test scripts. Do not infer results from filenames alone. Key entry points include the README, `code/`, `scripts/`, `tests/`, `research/`, `formal/`, or `site/` directories when present.
+Use the commands documented in README.md and the repository's reproduction or test scripts. Do not infer results from filenames alone. The benchmark entry point is `scripts/run_benchmark.py`; recorded results are listed in `runs/history.csv`.
 
 ## Citation
 

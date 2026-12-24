@@ -14,7 +14,9 @@ NAME = "biopath"
 VERSION = "0.1.0"
 SUMMARY = "BioPath MVP: trap placement optimization on grid maps."
 REQUIRES_PYTHON = ">=3.10"
-REQUIRES_DIST = []
+# Keep these two lists the same as in pyproject.toml (tests/test_packaging.py checks).
+REQUIRES_DIST = ["numpy", "matplotlib", "typer", "fastapi", "uvicorn"]
+EXTRAS = {"dev": ["pytest"]}
 ENTRY_POINTS = "[console_scripts]\nbiopath=biopath.cli:app\n"
 
 
@@ -36,6 +38,10 @@ def _metadata() -> str:
     ]
     for req in REQUIRES_DIST:
         lines.append(f"Requires-Dist: {req}")
+    for extra, reqs in EXTRAS.items():
+        lines.append(f"Provides-Extra: {extra}")
+        for req in reqs:
+            lines.append(f'Requires-Dist: {req}; extra == "{extra}"')
     return "\n".join(lines) + "\n"
 
 

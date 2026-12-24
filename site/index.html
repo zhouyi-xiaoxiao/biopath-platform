@@ -213,10 +213,11 @@
           <div class="rerun">
             <h3>Reproducible on every scheduled rerun</h3>
             <p>
-              A scheduled job, set to run every two hours, reruns the benchmark on the demo farm: six traps, chosen for the
-              worst of three movement scenarios (a neutral walk, and walks drifting right or down), 160 simulated walks per
-              scenario, fixed seed. Between 24 February and 25 November 2026 it was rerun 2,175 times on that map and returned
-              the same answer every time. Each layout is scored on its own worst scenario: 48% caught (95% interval 40%–56%),
+              A scheduled job reruns the benchmark on the demo farm: six traps, chosen for the worst of three movement
+              scenarios (a neutral walk, and walks drifting right or down), 160 simulated walks per scenario, fixed seed.
+              Between 24 February and 23 December 2026 it ran 2,245 times and returned the same answer every time. It now
+              runs once a week and whenever the code or a map changes, and saves a result only if it differs from the last
+              one. Each layout is scored on its own worst scenario: 48% caught (95% interval 40%–56%),
               against 15% for the rule-of-thumb layout and 30% for random layouts on average. With a fixed seed, the identical
               reruns show that the pipeline is reproducible, not that the estimate is precise; the 95% interval gives the
               precision.

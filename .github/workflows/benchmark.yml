@@ -1,38 +1,102 @@
 name: Benchmark Loop
 
+# Runs when something that can change the result changes, and once a week to
+# catch a change that comes from a new Python release. A result is committed
+# only if it differs from the last recorded one. That commit touches runs/ and
+# site/data/, which are not in the path list below, so it cannot start this
+# workflow again.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'biopath/**'
+      - 'maps/**'
+      - 'scripts/run_benchmark.py'
+      - 'scripts/run_history.py'
+      - 'pyproject.toml'
+      - 'setup.cfg'
+      - 'biopath_build_backend.py'
+      - '.github/workflows/benchmark.yml'
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
 
 jobs:
   benchmark:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e '.[dev]'
+          python -m pip install -e .
       - name: Run benchmark
-        run: |
-          python scripts/run_benchmark.py --map maps/cambridgeshire_demo_farm.json --k 6 --objective robust_capture --mc-runs 160 --time-horizon-steps 48 --seed 7
-          bash scripts/publish_site.sh
-      - name: Commit benchmark data
+        run: python scripts/run_benchmark.py --map maps/cambridgeshire_demo_farm.json --k 6 --objective robust_capture --mc-runs 160 --time-horizon-steps 48 --seed 7
+      - name: Compare with the last recorded run
+        id: compare
+        run: python scripts/run_history.py check >> "$GITHUB_OUTPUT"
+      - name: Hand the new result to the record job
+        if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-run
+          path: |
+            runs/latest.json
+            runs/${{ steps.compare.outputs.run_id }}/
+          retention-days: 30
+
+  record:
+    needs: benchmark
+    if: needs.benchmark.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-run
+          path: ${{ runner.temp }}/benchmark-run
+      - name: Commit the new result
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs site/data
-          if git diff --cached --quiet; then
-            echo "No benchmark changes"
-          else
-            git commit -m "chore: automated benchmark update"
-            git push
-          fi
+          # main may move at any point, so start from its tip and compare again
+          # on every attempt.
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth 1 origin main
+            git reset --hard FETCH_HEAD
+            cp -R "$RUNNER_TEMP/benchmark-run/." runs/
+            result="$(python3 scripts/run_history.py record)"
+            if ! grep -qx 'changed=true' <<<"$result"; then
+              echo "Already recorded, nothing to commit"
+              exit 0
+            fi
+            run_id="$(sed -n 's/^run_id=//p' <<<"$result")"
+            bash scripts/publish_site.sh
+            git add runs/history.csv runs/latest.json "runs/$run_id" site/data
+            git commit -m "chore: record changed benchmark result $run_id"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected, trying again from the new tip of main"
+            sleep $((attempt * 5))
+          done
+          echo "Could not push after 5 attempts; the result is in the benchmark-run artifact"
+          exit 1

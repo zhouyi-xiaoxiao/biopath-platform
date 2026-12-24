@@ -15,21 +15,10 @@ from pathlib import Path
 import shutil
 
 root = Path(sys.argv[1])
-rows = []
-for p in sorted(root.glob("runs/*/metrics.json"), reverse=True):
-    try:
-        d = json.loads(p.read_text())
-    except Exception:
-        continue
-    rows.append({
-        "run_id": d.get("run_id"),
-        "created_at": d.get("created_at"),
-        "capture_probability": d.get("capture_probability"),
-        "robust_score": d.get("robust_score"),
-        "objective": d.get("objective", {}).get("name"),
-    })
-    if len(rows) >= 120:
-        break
+sys.path.insert(0, str(root / "scripts"))
+from run_history import site_rows
+
+rows = site_rows(root / "runs", limit=120)
 (root / "site" / "data" / "runs.json").write_text(json.dumps({"runs": rows}, indent=2))
 
 

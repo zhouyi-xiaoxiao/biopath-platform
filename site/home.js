@@ -264,7 +264,7 @@
         if (Number.isNaN(when.getTime())) return;
         const date = when.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
         const time = when.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
-        let text = `The job keeps running. Newest run in this copy of the site: ${date}, ${time} UTC, run ${run.run_id}. Capture ${pct(run.capture_probability)} (95% interval ${pct(run.ci95_low)}–${pct(run.ci95_high)})`;
+        let text = `Newest recorded result: ${date}, ${time} UTC, run ${run.run_id}. Capture ${pct(run.capture_probability)} (95% interval ${pct(run.ci95_low)}–${pct(run.ci95_high)})`;
         if (bench && bench.baselines && bench.baselines.heuristic && bench.baselines.random) {
           text += `; rule of thumb ${pct(bench.baselines.heuristic.mean)}; random layouts ${pct(bench.baselines.random.mean)} on average`;
         }
